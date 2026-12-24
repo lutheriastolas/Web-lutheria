@@ -1,0 +1,24 @@
+:root{color-scheme:dark;--fondo:#2b1a12;--card:#3a261b;--crema:#f4e7cd;--oro:#d4ac57}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+body{font:1rem/1.5 system-ui,sans-serif;background:var(--fondo);color:var(--crema)}
+h2,h3{font-family:Palatino,"Book Antiqua",serif;font-weight:400}h2{font-size:1.8rem;margin-bottom:.8rem}
+a{color:var(--oro)}
+nav{position:sticky;top:0;z-index:1;display:flex;gap:.4rem;overflow-x:auto;padding:.6rem;background:#1f120c}
+main,#login{max-width:900px;margin:auto;padding:1rem}#login{max-width:420px;margin-top:2rem}
+button,input,select,textarea{font:inherit;border-radius:12px;border:1px solid #7a5c3a;padding:.7rem;min-height:48px;background:#1f120c;color:var(--crema)}
+button{cursor:pointer;margin:.2rem;white-space:nowrap}
+.oro,[aria-current=true]{background:var(--oro);color:#2b1a12;border-color:var(--oro);font-weight:700}
+input,select,textarea{width:100%}input[type=checkbox]{width:auto;min-height:0}
+label{display:block;margin-bottom:.7rem}
+.card,details{display:block;background:var(--card);border-radius:18px;padding:1rem;margin-bottom:.8rem}
+summary{cursor:pointer;font-weight:700;min-height:32px}
+.grid{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));margin-top:.8rem}
+.grid .card{margin:0}.card img{width:100%;height:140px;object-fit:contain}
+.num{font-size:2.2rem;color:var(--oro);display:block}
+.cifras{grid-template-columns:1fr 1fr}
+dialog{width:min(94vw,520px);max-height:90vh;margin:auto;border:1px solid var(--oro);border-radius:18px;padding:1rem;background:var(--card);color:var(--crema)}
+.flota{position:fixed;bottom:.8rem;left:.8rem;right:.8rem;z-index:2;background:var(--oro);color:#2b1a12;border-radius:12px;padding:.7rem}
+.flota:empty{display:none}
+/* Guardar siempre a la vista */
+#textos>.oro,#ajustes>.oro,dialog .oro{position:sticky;bottom:.5rem;width:100%;margin:.5rem 0}
+.flota{top:4.8rem;bottom:auto}

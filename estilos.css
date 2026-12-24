@@ -1,0 +1,42 @@
+:root{--madera:#2a180e;--crema:#f4e7cd;--oro:#d4ac57}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:6rem}
+body{font:1.05rem/1.65 "Palatino Linotype",Palatino,"Book Antiqua",serif;background:var(--crema);color:var(--madera)}
+header{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:.4rem 1.5rem;justify-content:space-between;align-items:center;padding:.6rem 5%;background:var(--madera);color:var(--crema);border-bottom:2px solid var(--oro)}
+a{color:inherit;text-underline-offset:4px}
+.marca{display:flex;align-items:center;gap:.7rem;text-decoration:none;font-size:1.25rem}
+#logo{width:56px;height:56px;object-fit:contain;border-radius:50%}
+nav{display:flex;gap:1.1rem;overflow-x:auto;font-size:.95rem;max-width:100%}
+nav a{text-decoration:none;white-space:nowrap;padding:.3rem 0}
+section,footer{padding:3.5rem 5%}
+#inicio{display:flex;flex-wrap:wrap;gap:2rem;align-items:center;min-height:65vh;background:var(--madera);color:var(--crema)}
+#inicio>*{flex:1 1 300px;animation:entrar .7s ease-out}
+#portada{max-width:100%;height:auto;max-height:70vh;object-fit:contain}
+h1{font-size:clamp(2.2rem,7vw,4.3rem);line-height:1.1;font-weight:400;margin-bottom:1rem}
+h2{font-size:clamp(1.7rem,4vw,2.4rem);font-weight:400;margin-bottom:1.3rem}
+p{white-space:pre-line;max-width:65ch}
+/* Seis cuerdas: el detalle distintivo */
+.cuerdas{height:46px;background:var(--madera) linear-gradient(var(--oro) 0 0);background-image:repeating-linear-gradient(transparent 0 6px,var(--oro) 6px 7px,transparent 7px 8px)}
+.boton{display:inline-block;margin-top:1.3rem;padding:.8rem 1.5rem;background:var(--oro);color:var(--madera);border:0;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+.rejilla{display:grid;gap:2rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+article{border-top:2px solid var(--oro);padding-top:1rem}
+article img{width:100%;aspect-ratio:4/3;object-fit:contain;margin-bottom:.8rem}
+article strong{display:block;margin:.4rem 0}
+footer{background:var(--madera);color:var(--crema)}
+/* Panel */
+.panel{max-width:640px;margin:auto;padding:1.5rem}
+.panel form{display:grid;gap:.8rem;margin-bottom:2.5rem}
+input,textarea,select{width:100%;padding:.6rem;font:inherit;border:1px solid var(--oro);background:#fff;color:#222}
+input[type=color]{height:44px;padding:2px}
+.fila{display:flex;justify-content:space-between;gap:.5rem;padding:.5rem 0;border-bottom:1px solid var(--oro)}
+@keyframes entrar{from{opacity:0;transform:translateY(12px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+/* Modo oscuro, filtros y antes/después */
+[data-tema=oscuro] body{background:#160e09;color:var(--crema)}
+#tema{background:none;color:inherit;border:1px solid var(--oro);font:inherit;font-size:.85rem;padding:.3rem .6rem}
+.doble{display:flex;gap:.5rem}.doble figure{flex:1;margin:0;min-width:0}
+details{border-top:1px solid var(--oro);padding:.8rem 0}summary{cursor:pointer}
+.corto{display:grid;gap:.8rem;max-width:520px}
+section>select{max-width:320px;margin-bottom:1.2rem}
+.respuesta{display:flex;gap:.7rem;margin-top:.8rem;padding-left:.8rem;border-left:2px solid var(--oro)}.respuesta img{width:40px;height:40px;object-fit:contain;border-radius:50%}

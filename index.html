@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lutheria Stolas | Laudería artesanal en Tlaxiaco, Oaxaca</title>
+<meta name="description" content="Lutheria Stolas, Tlaxiaco, Oaxaca: reparación, restauración e instrumentos. Consulta por WhatsApp.">
+<meta property="og:title" content="Lutheria Stolas">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://gsrxazhmpqqncytgabty.supabase.co" crossorigin>
+<link rel="icon" href="icono.png">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<header>
+  <a href="#inicio" class="marca"><img id="logo" src="logo.webp" alt="Logotipo de Lutheria Stolas" width="56" height="56"><span data-t="nombre">Lutheria Stolas</span></a>
+  <button id="tema" type="button">Claro / oscuro</button>
+  <nav></nav>
+</header>
+<main>
+  <section id="inicio">
+    <div><h1 data-t="eslogan">Laudería artesanal en Tlaxiaco, Oaxaca</h1>
+      <p data-t="intro">Reparación, restauración e instrumentos hechos a mano.</p>
+      <a class="boton wa">Escribir por WhatsApp</a></div>
+    <img id="portada" fetchpriority="high" src="portada.webp" alt="Lutheria Stolas" width="1600" height="900">
+  </section>
+  <div class="cuerdas" aria-hidden="true"></div>
+  <section id="promos"><h2></h2><div class="rejilla" data-tipo="promo"></div></section>
+  <section id="sobre"><h2></h2><p data-t="sobre"></p>
+    <div class="rejilla"><article><h3>Misión</h3><p data-t="mision"></p></article><article><h3>Visión</h3><p data-t="vision"></p></article><article><h3>Valores</h3><p data-t="valores"></p></article><article><h3>Filosofía artesanal</h3><p data-t="filosofia"></p></article></div></section>
+  <section id="servicios"><h2></h2><div class="rejilla" data-tipo="servicio"></div></section>
+  <section id="galeria"><h2></h2><div class="rejilla" data-tipo="galeria"></div></section>
+  <section id="catalogo"><h2></h2><div class="rejilla" data-tipo="producto"></div></section>
+  <section id="testimonios"><h2></h2><div class="rejilla" data-tipo="testimonio"></div></section>
+  <section id="cotizar"><h2></h2>
+    <form id="cotiza" class="corto">
+      <label>Instrumento<input name="i" required list="instrumentos"></label>
+      <datalist id="instrumentos"><option value="Guitarra"><option value="Violín"><option value="Viola"><option value="Violonchelo"><option value="Contrabajo"><option value="Jarana"></datalist>
+      <label>Problema o reparación<input name="p" required></label>
+      <label>Comentarios<textarea name="c" rows="3"></textarea></label>
+      <button class="boton">Enviar por WhatsApp</button>
+    </form></section>
+  <section id="seguimiento"><h2></h2>
+    <form id="folio" class="corto"><label>Folio<input name="f" required></label><button class="boton">Consultar</button></form><p id="resultado" role="status"></p></section>
+  <section id="faq"><h2></h2><div data-tipo="faq"></div></section>
+  <section id="contacto"><h2></h2><p data-t="horarios"></p><p data-t="disponibilidad"></p>
+    <a class="boton wa">Escribir por WhatsApp</a>
+    <p>WhatsApp: <span id="numero">953 161 6247</span></p>
+    <p><a data-red="facebook">Facebook: Lutheria Stolas</a></p><p><a data-red="instagram">Instagram: lutheria.stolas</a></p></section>
+</main>
+<footer data-t="nombre">Lutheria Stolas</footer>
+<script src="config.js"></script><script src="api.js"></script><script src="app.js"></script>
+</body></html>

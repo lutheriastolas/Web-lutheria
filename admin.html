@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Panel | Lutheria Stolas</title><link rel="preconnect" href="https://gsrxazhmpqqncytgabty.supabase.co" crossorigin>
+<link rel="stylesheet" href="admin.css"></head>
+<body>
+<form id="login" method="post" class="card">
+  <h2>Panel privado</h2><p class="aviso" role="status"></p>
+  <label>Usuario (correo)<input name="email" type="email" required autocomplete="username"></label>
+  <label>Contraseña<input name="password" type="password" required autocomplete="current-password"></label>
+  <button class="oro">Entrar</button>
+</form>
+<div id="panel" hidden>
+  <nav id="tabs"></nav>
+  <main><p class="aviso flota" role="status"></p><div id="vista"></div>
+    <div data-v="Contenido" hidden><form id="textos"><div id="c-textos"></div><button class="oro">Publicar textos</button></form></div>
+    <div data-v="Ajustes" hidden><form id="ajustes"><div id="c-ajustes"></div><button type="button" id="previa">Vista previa</button><button class="oro">Publicar cambios</button></form>
+      <form id="clave" class="card"><input name="password" type="password" minlength="12" required placeholder="Nueva contraseña (mínimo 12)" autocomplete="new-password"><button>Cambiar contraseña</button></form>
+      <p><a href="index.html">Ver la página</a></p><button id="salir">Cerrar sesión</button></div>
+  </main>
+</div>
+<dialog id="editor"><form id="item"><h3>Publicación</h3><p class="aviso"></p>
+  <input type="hidden" name="id">
+  <label>Tipo<select name="tipo"></select></label>
+  <label>Título o nombre<input name="titulo" required></label>
+  <label>Texto<textarea name="descripcion" rows="3"></textarea></label>
+  <label data-solo="testimonio">Respuesta de Lutheria Stolas<textarea name="respuesta" rows="3"></textarea></label>
+  <label data-solo="testimonio">Visibilidad<select name="aprobado"><option value="si">Aprobada (visible)</option><option value="no">Oculta</option></select></label>
+  <label data-solo="producto servicio promo">Precio<input name="precio"></label>
+  <label data-solo="producto">Precio con descuento (opcional)<input name="precio_descuento"></label>
+  <label data-solo="producto galeria">Categoría (instrumento)<input name="categoria"></label>
+  <label data-solo="producto">Estado<select name="estado"><option value="disponible">Disponible</option><option value="apartado">Apartado</option><option value="vendido">Vendido</option><option value="reparacion">En reparación</option><option value="pedido">Bajo pedido</option></select></label>
+  <label data-solo="promo">Inicio<input name="inicio" type="date"></label><label data-solo="promo">Vence<input name="fin" type="date"></label>
+  <label>Orden<input name="orden" type="number"></label>
+  <label>Foto<input name="foto" type="file" accept="image/*"></label><label><input name="quitar" type="checkbox"> Quitar foto</label>
+  <label data-solo="galeria">Foto "antes"<input name="foto2" type="file" accept="image/*"></label><label data-solo="galeria"><input name="quitar2" type="checkbox"> Quitar foto "antes"</label>
+  <button class="oro">Guardar</button><button type="button" class="cerrar">Cancelar</button>
+</form></dialog>
+<dialog id="rep"><form id="repara"><h3>Reparación</h3><p class="aviso"></p>
+  <input type="hidden" name="folio">
+  <label>Instrumento<input name="instrumento" required></label>
+  <label>Cliente (solo interno)<input name="cliente"></label>
+  <label>Teléfono / WhatsApp<input name="telefono" type="tel"></label>
+  <label>Estado<select name="estado"></select></label>
+  <label>Fecha estimada<input name="fecha_estimada" type="date"></label>
+  <label>Notas internas<textarea name="notas" rows="3"></textarea></label>
+  <button class="oro">Guardar</button><button type="button" class="cerrar">Cancelar</button>
+</form></dialog>
+<script src="config.js"></script><script src="api.js"></script><script src="admin.js"></script>
+</body></html>
