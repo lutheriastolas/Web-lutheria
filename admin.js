@@ -31,7 +31,7 @@ async function subir(f, original) {
 }
 // Solo borra la foto si ninguna publicación (p. ej. un duplicado) la usa
 async function borrarFoto(url) {
-  if (!url?.includes(FOTOS) || items.some(i => i.imagen === url || i.imagen2 === url) || Object.values(ajustes).includes(url)) return;
+  if (!url?.includes(FOTOS) || items.some(i => i.imagen === url || i.imagen2 === url || i.fotos?.includes(url)) || Object.values(ajustes).includes(url)) return;
   await API.pedir('/storage/v1/object/fotos/' + url.split(FOTOS)[1], { method: 'DELETE' }).catch(() => {});
 }
 function exigir(filas) { if (!filas?.length) throw new Error('No se guardó: revisa los permisos.'); }
@@ -57,7 +57,7 @@ function tarjeta(i) {
   return el('article', { className: 'card' },
     i.imagen && el('img', { src: i.imagen, alt: '', loading: 'lazy', decoding: 'async' }),
     el('h3', { textContent: i.titulo }),
-    el('small', { textContent: [NOMBRES[i.tipo], i.precio, i.precio_descuento && 'Oferta: ' + i.precio_descuento, i.tipo === 'producto' && i.estado, op && (i.aprobado ? 'Visible' : 'Oculta')].filter(Boolean).join(' · ') }),
+    el('small', { textContent: [NOMBRES[i.tipo], i.precio, i.precio_descuento && 'Oferta: ' + i.precio_descuento, i.categoria, i.codigo, i.fotos?.length && '+' + i.fotos.length + ' fotos', i.tipo === 'producto' && i.estado, op && (i.aprobado ? 'Visible' : 'Oculta')].filter(Boolean).join(' · ') }),
     op && el('p', { textContent: i.descripcion || '' }),
     op && i.respuesta && el('p', { textContent: 'Respuesta: ' + i.respuesta }),
     i.tipo === 'producto' && el('div', {}, accion('↑ Subir', () => mover(i, -1)), accion('↓ Bajar', () => mover(i, 1))),
@@ -65,12 +65,12 @@ function tarjeta(i) {
       op ? accion(i.aprobado ? 'Ocultar' : 'Aprobar', async () => { await cambiarItem(i, 'PATCH', { aprobado: !i.aprobado }); await refrescar('Actualizado.'); })
         : accion('Duplicar', async () => {
           const { id, ...copia } = i;
-          exigir(await API.pedir('/rest/v1/items', { method: 'POST', body: { ...copia, titulo: i.titulo + ' (copia)', actualizado: ahora() } }));
+          exigir(await API.pedir('/rest/v1/items', { method: 'POST', body: { ...copia, codigo: null, titulo: i.titulo + ' (copia)', actualizado: ahora() } }));
           await refrescar('Duplicado.');
         }),
       accion('Eliminar', async () => {
         await cambiarItem(i, 'DELETE'); await cargar();
-        await borrarFoto(i.imagen); await borrarFoto(i.imagen2); pintarVista(); aviso('Eliminado.');
+        for (const u of [i.imagen, i.imagen2, ...(i.fotos || [])]) await borrarFoto(u); pintarVista(); aviso('Eliminado.');
       }, true)));
 }
 async function mover(i, paso) {
@@ -135,7 +135,7 @@ function pintarVista() {
   if (v === 'Inicio') nodos.push(...inicio());
   else nodos.push(el('h2', { textContent: v }));
   if (TIPOS[v]) nodos.push(boton('+ Agregar', () => editar({ tipo: TIPOS[v][0] }), 'oro'),
-    ...v === 'Contenido' ? contenido() : lista(items.filter(i => TIPOS[v].includes(i.tipo)), tarjeta, i => `${i.titulo} ${i.descripcion} ${i.categoria} ${NOMBRES[i.tipo]}`));
+    ...v === 'Contenido' ? contenido() : lista(items.filter(i => TIPOS[v].includes(i.tipo)), tarjeta, i => `${i.titulo} ${i.descripcion} ${i.categoria} ${i.codigo} ${NOMBRES[i.tipo]}`));
   if (v === 'Reparaciones') nodos.push(boton('+ Nuevo folio', () => editarRep({}), 'oro'), ...lista(reps, tarjetaRep, r => `${r.folio} ${r.instrumento}`));
   $('#vista').replaceChildren(...nodos);
   document.querySelectorAll('[data-v]').forEach(n => n.hidden = n.dataset.v !== v);
@@ -166,7 +166,9 @@ function campos(tipo) {
 function editar(i) {
   const f = $('#item'); f.reset(); aviso('');
   f.elements.tipo.replaceChildren(...Object.keys(NOMBRES).map(t => el('option', { value: t, textContent: NOMBRES[t] })));
-  for (const k of ['id', 'tipo', 'titulo', 'descripcion', 'respuesta', 'precio', 'precio_descuento', 'categoria', 'inicio', 'fin']) f.elements[k].value = i[k] ?? '';
+  const cat = f.elements.categoria; // conserva categorías escritas antes
+  if (i.categoria && ![...cat.options].some(o => o.value === i.categoria)) cat.add(new Option(i.categoria));
+  for (const k of ['id', 'codigo', 'tipo', 'titulo', 'descripcion', 'respuesta', 'precio', 'precio_descuento', 'categoria', 'inicio', 'fin']) f.elements[k].value = i[k] ?? '';
   f.elements.estado.value = i.estado || 'disponible';
   f.elements.aprobado.value = i.aprobado === false ? 'no' : 'si';
   f.elements.orden.value = i.orden ?? 0;
@@ -189,18 +191,27 @@ function alEnviar(id, fn) {
     b.disabled = false;
   };
 }
+const d_quitar = f => f.elements.quitar_extras.checked;
 alEnviar('#item', async f => {
   const d = Object.fromEntries(new FormData(f));
   const { id, foto, quitar, foto2, quitar2 } = d;
-  for (const k of ['id', 'foto', 'quitar', 'foto2', 'quitar2']) delete d[k];
+  for (const k of ['id', 'foto', 'quitar', 'foto2', 'quitar2', 'extras', 'quitar_extras']) delete d[k];
+  const nuevas = new FormData(f).getAll('extras').filter(x => x.size);
+  d.codigo = d.tipo === 'producto' && d.codigo.replace(/\s/g, '').toUpperCase() || null;
+  if (items.some(i => d.codigo && i.codigo === d.codigo && i.id != id)) throw new Error('Ese código de etiqueta ya está en otro instrumento.');
   Object.assign(d, { orden: Number(d.orden) || 0, aprobado: d.aprobado === 'si', inicio: d.inicio || null, fin: d.fin || null, actualizado: ahora() });
   const antes = items.find(i => i.id == id);
   if (foto.size) d.imagen = await subir(foto); else if (quitar) d.imagen = null;
   if (foto2.size) d.imagen2 = await subir(foto2); else if (quitar2) d.imagen2 = null;
+  if (nuevas.length || d_quitar(f)) {
+    d.fotos = d_quitar(f) ? [] : [...(antes?.fotos || [])];
+    for (const x of nuevas) d.fotos.push(await subir(x));
+  }
   exigir(await API.pedir('/rest/v1/items' + (id ? '?id=eq.' + id : ''), { method: id ? 'PATCH' : 'POST', body: d }));
   $('#editor').close(); await cargar();
   if ('imagen' in d) await borrarFoto(antes?.imagen);
   if ('imagen2' in d) await borrarFoto(antes?.imagen2);
+  if ('fotos' in d) for (const u of antes?.fotos || []) await borrarFoto(u);
   pintarVista(); aviso('Guardado.');
 });
 alEnviar('#repara', async f => {

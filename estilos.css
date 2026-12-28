@@ -40,3 +40,4 @@ details{border-top:1px solid var(--oro);padding:.8rem 0}summary{cursor:pointer}
 .corto{display:grid;gap:.8rem;max-width:520px}
 section>select{max-width:320px;margin-bottom:1.2rem}
 .respuesta{display:flex;gap:.7rem;margin-top:.8rem;padding-left:.8rem;border-left:2px solid var(--oro)}.respuesta img{width:40px;height:40px;object-fit:contain;border-radius:50%}
+.extras{display:flex;gap:.4rem;overflow-x:auto}.extras a{flex:0 0 30%}

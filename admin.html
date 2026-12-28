@@ -26,11 +26,13 @@
   <label data-solo="testimonio">Visibilidad<select name="aprobado"><option value="si">Aprobada (visible)</option><option value="no">Oculta</option></select></label>
   <label data-solo="producto servicio promo">Precio<input name="precio"></label>
   <label data-solo="producto">Precio con descuento (opcional)<input name="precio_descuento"></label>
-  <label data-solo="producto galeria">Categoría (instrumento)<input name="categoria"></label>
+  <label data-solo="producto galeria">Tipo de instrumento<select name="categoria"><option value="">Sin especificar</option><option>Guitarra acústica</option><option>Guitarra clásica</option><option>Guitarra eléctrica</option><option>Bajo eléctrico</option><option>Bajo quinto</option><option>Violín</option><option>Viola</option><option>Violonchelo</option><option>Contrabajo</option><option>Ukulele</option><option>Jarana</option><option>Vihuela</option><option>Mandolina</option><option>Otro</option></select></label>
+  <label data-solo="producto">Código de etiqueta (ej. UKS-001-G1)<input name="codigo" autocapitalize="characters"></label>
   <label data-solo="producto">Estado<select name="estado"><option value="disponible">Disponible</option><option value="apartado">Apartado</option><option value="vendido">Vendido</option><option value="reparacion">En reparación</option><option value="pedido">Bajo pedido</option></select></label>
   <label data-solo="promo">Inicio<input name="inicio" type="date"></label><label data-solo="promo">Vence<input name="fin" type="date"></label>
   <label>Orden<input name="orden" type="number"></label>
   <label>Foto<input name="foto" type="file" accept="image/*"></label><label><input name="quitar" type="checkbox"> Quitar foto</label>
+  <label>Más fotos (puedes elegir varias)<input name="extras" type="file" accept="image/*" multiple></label><label><input name="quitar_extras" type="checkbox"> Quitar las fotos adicionales</label>
   <label data-solo="galeria">Foto "antes"<input name="foto2" type="file" accept="image/*"></label><label data-solo="galeria"><input name="quitar2" type="checkbox"> Quitar foto "antes"</label>
   <button class="oro">Guardar</button><button type="button" class="cerrar">Cancelar</button>
 </form></dialog>
