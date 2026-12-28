@@ -103,10 +103,10 @@ function tarjetaRep(r) {
   const link = new URL('index.html?folio=' + r.folio + '#seguimiento', location.href).href;
   const tel = (r.telefono || '').replace(/\D/g, '');
   return el('article', { className: 'card' }, el('h3', { textContent: r.folio }),
-    el('p', { textContent: [r.instrumento, r.cliente, r.estado, r.fecha_estimada].filter(Boolean).join(' · ') }),
+    el('p', { textContent: [r.clase === 'instrumento' ? 'Folio de instrumento' : 'Folio de reparación', r.instrumento, r.cliente, r.estado, r.fecha_estimada].filter(Boolean).join(' · ') }),
     boton('Editar', () => editarRep(r)),
     accion('Copiar link', async () => { await navigator.clipboard.writeText(link); aviso('Link copiado.'); }),
-    tel && boton('Enviar WhatsApp', () => open(`https://wa.me/${tel.length === 10 ? '52' + tel : tel}?text=${encodeURIComponent('Sigue tu reparación en Lutheria Stolas: ' + link)}`)),
+    tel && boton('Enviar WhatsApp', () => open(`https://wa.me/${tel.length === 10 ? '52' + tel : tel}?text=${encodeURIComponent((r.clase === 'instrumento' ? 'Sigue tu instrumento' : 'Sigue tu reparación') + ' en Lutheria Stolas: ' + link)}`)),
     accion('Eliminar', async () => { exigir(await API.pedir('/rest/v1/reparaciones?folio=eq.' + r.folio, { method: 'DELETE' })); await refrescar('Eliminado.'); }, true));
 }
 // Lista con buscador: solo se dibuja la pestaña abierta
@@ -124,7 +124,7 @@ function inicio() {
   return [el('h2', { textContent: 'Hola, bienvenido a Lutheria Stolas' }),
     el('p', { textContent: new Date().toLocaleDateString('es-MX', { dateStyle: 'full' }) }),
     el('div', { className: 'grid cifras' }, cifra(cuenta('galeria'), 'Total de trabajos'),
-      cifra(reps.filter(r => r.estado !== 'entregado').length, 'Reparaciones activas'),
+      cifra(reps.filter(r => r.clase !== 'instrumento' && r.estado !== 'entregado').length, 'Reparaciones activas'),
       cifra(items.filter(i => i.tipo === 'testimonio' && !i.respuesta).length, 'Opiniones sin responder'),
       cifra(cuenta('producto'), 'Productos en catálogo')),
     el('h3', { textContent: 'Actividad reciente' }),
@@ -165,7 +165,7 @@ function campos(tipo) {
 }
 function editar(i) {
   const f = $('#item'); f.reset(); aviso('');
-  f.elements.tipo.replaceChildren(...(TIPOS[vista]).map(t => el('option', { value: t, textContent: NOMBRES[t] })));
+  f.elements.tipo.replaceChildren(...Object.keys(NOMBRES).map(t => el('option', { value: t, textContent: NOMBRES[t] })));
   for (const k of ['id', 'tipo', 'titulo', 'descripcion', 'respuesta', 'precio', 'precio_descuento', 'categoria', 'inicio', 'fin']) f.elements[k].value = i[k] ?? '';
   f.elements.estado.value = i.estado || 'disponible';
   f.elements.aprobado.value = i.aprobado === false ? 'no' : 'si';
@@ -177,6 +177,8 @@ function editarRep(r) {
   const f = $('#repara'); f.reset(); aviso('');
   for (const k of ['folio', 'instrumento', 'cliente', 'telefono', 'fecha_estimada', 'notas']) f.elements[k].value = r[k] ?? '';
   f.elements.estado.value = r.estado || 'recibido';
+  f.elements.clase.value = r.clase || 'reparacion';
+  f.elements.clase.disabled = !!r.folio; // el tipo de un folio ya creado no cambia
   $('#rep').showModal();
 }
 function alEnviar(id, fn) {
@@ -203,6 +205,7 @@ alEnviar('#item', async f => {
 });
 alEnviar('#repara', async f => {
   const { folio, ...d } = Object.fromEntries(new FormData(f));
+  if (d.clase === 'reparacion') delete d.clase; // es el valor por defecto
   d.fecha_estimada ||= null; d.actualizado = ahora();
   exigir(await API.pedir('/rest/v1/reparaciones' + (folio ? '?folio=eq.' + encodeURIComponent(folio) : ''), { method: folio ? 'PATCH' : 'POST', body: d }));
   $('#rep').close(); await refrescar('Guardado.');

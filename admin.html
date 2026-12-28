@@ -34,8 +34,9 @@
   <label data-solo="galeria">Foto "antes"<input name="foto2" type="file" accept="image/*"></label><label data-solo="galeria"><input name="quitar2" type="checkbox"> Quitar foto "antes"</label>
   <button class="oro">Guardar</button><button type="button" class="cerrar">Cancelar</button>
 </form></dialog>
-<dialog id="rep"><form id="repara"><h3>Reparación</h3><p class="aviso"></p>
+<dialog id="rep"><form id="repara"><h3>Folio</h3><p class="aviso"></p>
   <input type="hidden" name="folio">
+  <label>Tipo de folio<select name="clase"><option value="reparacion">Reparación (STOLAS-001)</option><option value="instrumento">Instrumento (STOLAS-I-001)</option></select></label>
   <label>Instrumento<input name="instrumento" required></label>
   <label>Cliente (solo interno)<input name="cliente"></label>
   <label>Teléfono / WhatsApp<input name="telefono" type="tel"></label>
